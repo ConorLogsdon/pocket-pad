@@ -1,0 +1,10 @@
+[Unit]
+Description=AceGamer T50 Pocket Controller -> virtual X360 pad bridge
+
+[Service]
+ExecStart=/usr/bin/python3 -u %h/.local/share/pocket-pad/pocket-pad.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

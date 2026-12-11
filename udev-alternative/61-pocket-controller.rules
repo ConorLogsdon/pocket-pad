@@ -1,0 +1,4 @@
+# AceGamer T50 "Pocket Controller" (BT 3537:1023) advertises ~200 keyboard keys
+# alongside its gamepad buttons, so udev classifies it as a keyboard and
+# Steam/SDL never sees a joystick. Force it to be a joystick.
+SUBSYSTEM=="input", KERNEL=="event*|js*", ATTRS{id/vendor}=="3537", ATTRS{id/product}=="1023", ATTRS{name}=="Pocket Controller", ENV{ID_INPUT_JOYSTICK}="1", ENV{ID_INPUT_KEYBOARD}="", ENV{ID_INPUT_KEY}=""
